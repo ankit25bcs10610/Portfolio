@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankit Pandey | Frontend Developer Portfolio</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            color: #EEEEEE;
+            background-color: #121212;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Arial', sans-serif;
+            color: #FFFFFF;
+            margin-top: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: #00FFFF;
+            transition: color 0.3s;
+        }
+
+        section {
+            padding: 60px 5%;
+            border-bottom: 1px solid #333333;
+            background-color: #1E1E1E;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            color: #00FFFF;
+        }
+        
+        #portfolio .section-title {
+            color: #1cadaa;
+        }
+
+        .navbar {
+            background-color: #2E2E2E;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #FF69B4;
+            transition: color 0.3s;
+        }
+        
+        .logo:hover {
+            color: #00FFFF;
+        }
+
+        .navbar nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            padding: 0;
+            margin: 0;
+        }
+
+        .navbar nav a {
+            color: #DDDDDD;
+            font-weight: 500;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .navbar nav a:hover {
+            color: #FFD700;
+        }
+        
+        .navbar nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            display: block;
+            margin-top: 5px;
+            right: 0;
+            background: #FFD700;
+            transition: width 0.3s ease;
+        }
+        .navbar nav a:hover::after {
+            width: 100%;
+            left: 0;
+            background: #FFD700;
+        }
+
+        .hero {
+            background-color: #1A1A1A;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 100px;
+            padding-bottom: 100px;
+        }
+
+        .hero h1 {
+            color: #FFFFFF;
+            font-size: 3.5em;
+        }
+
+        .hero h2 {
+            color: #00FFFF;
+            font-size: 1.5em;
+        }
+        
+        .hero-buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn.primary-btn {
+            background-color: #00FFFF;
+            color: #121212;
+        }
+
+        .btn.secondary-btn {
+            background-color: transparent;
+            color: #FFFFFF;
+            border: 2px solid #FFFFFF;
+        }
+
+
+        .hero-image img {
+            border-radius: 50%; 
+            width: 250px; 
+            height: 250px; 
+            object-fit: cover;
+            object-position: top center; 
+            border: 5px solid #00FFFF;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 4px;
+            font-weight: 600;
+            display: inline-block;
+            transition: transform 0.3s, opacity 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 255, 255, 0.5);
+        }
+
+        .secondary-btn:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+        
+        .about-me {
+            background-color: #1E1E1E;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .about-item {
+            padding: 25px;
+            border-radius: 8px;
+            background-color: #242424;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+        }
+        
+        .about-item h3 {
+            color: #00FFFF;
+        }
+        
+        .portfolio {
+            background-color: #1E1E1E;
+        }
+        
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .portfolio-item {
+            background-color: #242424;
+            border-radius: 8px;
+            border-top: 4px solid #00FFFF;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4); 
+            transition: transform 0.3s ease-out, box-shadow 0.3s;
+        }
+        
+        .portfolio-item:hover {
+            transform: translateY(-8px); 
+            box-shadow: 0 12px 25px rgba(0, 255, 255, 0.25);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 1px solid #333333; 
+        }
+        
+        .portfolio-item-content {
+            padding: 15px; 
+        }
+
+        @keyframes title-reveal {
+            0% { color: #00FFFF; }
+            50% { color: #FFD700; }
+            100% { color: #00FFFF; }
+        }
+
+        .portfolio-item-content h4 {
+            font-size: 1.15em;
+            color: #06911f;
+            margin-bottom: 5px;
+            transition: color 0.3s; 
+        }
+        
+        .portfolio-item:hover .portfolio-item-content h4 {
+            animation: title-reveal 1s ease-in-out infinite alternate;
+        }
+
+        .portfolio-item-content p {
+            font-size: 0.9em;
+            color: #AAAAAA;
+        }
+        
+        .contact {
+            background-color: #1E1E1E;
+            text-align: center;
+        }
+
+        .contact-form {
+            max-width: 500px;
+            margin: 0 auto 30px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #242424;
+            border: 1px solid #444444;
+        }
+        
+        .contact-form input, .contact-form textarea {
+            background-color: #121212;
+            border: 1px solid #444444;
+            color: #FFFFFF;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        
+        .contact-form button {
+            background-color: #00FFFF;
+            color: #121212;
+            border: none;
+            font-weight: 700;
+        }
+
+        .social-links a {
+            font-size: 1.8em;
+            color: #00FFFF;
+            transition: transform 0.3s;
+        }
+        
+        .social-links a:hover {
+            transform: scale(1.15); 
+            color: #FFD700;
+        }
+
+        #process .about-item h4 {
+            color: #62f0ed;
+        }
+        
+        #process .about-item p {
+            color: #62f0ed;
+        }
+
+        .footer {
+            background-color: #000000;
+            color: #AAAAAA;
+            text-align: center;
+            padding: 18px 5%;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .navbar nav {
+                margin-top: 10px;
+            }
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content {
+                order: 2;
+            }
+            .hero-image {
+                order: 1;
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    
+    <header class="navbar">
+        <div class="logo">Ankit Pandey</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#portfolio">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="contact-info">
+            <i class="fas fa-phone-alt"></i> +91 12345 67890
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Ankit Pandey</h1>
+                <h2>Frontend Developer & UI/UX Designer</h2>
+                <p>Building functional, stunning digital experiences. Let's create impact.</p>
+                <div class="hero-buttons">
+                    <a href="#portfolio" class="btn primary-btn">View My Work</a>
+                    <a href="#contact" class="btn secondary-btn">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="04143F19-435A-4A39-8C1D-36FDD460C48C_1_105_c.jpeg"  alt="Ankit Pandey Professional Portfolio Photo">
+            </div>
+        </section>
+
+       
+        <section id="about" class="about-me">
+            <h2 class="section-title">ABOUT ME</h2>
+            <div class="about-grid">
+                <div class="about-item">
+                    <h3>Who I Am</h3>
+                    <p>Ankit Pandey: Passionate **Frontend** developer focused on creating dynamic, responsive sites. I blend aesthetics with flawless **client-side** functionality for exceptional user experience.</p>
+                </div>
+                <div class="about-item">
+                    <h3>What I Do (Skills)</h3>
+                    <ul>
+                        <li><i class="fas fa-code"></i> Frontend Development (HTML, CSS, JS, React)</li>
+                        <li><i class="fas fa-laptop-code"></i> UI/UX Design & Prototyping</li>
+                        <li><i class="fas fa-palette"></i> Modern Web Layouts (Flexbox/Grid)</li>
+                        <li><i class="fas fa-mobile-alt"></i> Responsive Design & Optimization</li>
+                    </ul>
+                </div>
+                <div class="about-item">
+                    <h3>My Philosophy</h3>
+                    <p>I prioritize clean, scalable code and intuitive design. Every project is a chance to push boundaries and deliver high-impact **visual solutions**.</p>
+                </div>
+            </div>
+        </section>
+
+       
+        <section id="portfolio" class="portfolio">
+            <h2 class="section-title">MY PROJECTS</h2>
+            <p style="text-align: center; margin-bottom: 30px;">A showcase of my recent work focusing on Frontend and UI/UX solutions.</p>
+            <div class="portfolio-grid">
+                
+                
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/400x300/40E0D0/FFFFFF?text=Wheel+Concept+Model" alt="Educational Wheel Concept Visualization">
+                    <div class="portfolio-item-content">
+                        <h4>Educational Wheel Concept Model</h4>
+                        <p>Basic **HTML/CSS** implementation used for a **Class** educational visualization of wheel dynamics. Simple, clean static output.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/400x300/40E0D0/FFFFFF?text=Project+Alpha" alt="Interactive Dashboard UI">
+                    <div class="portfolio-item-content">
+                        <h4>Project Alpha: Interactive Dashboard UI</h4>
+                        <p>**Frontend** Development, UI Design, React. Responsive data visualization dashboard UI.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/400x300/40E0D0/FFFFFF?text=Project+Beta" alt="E-commerce Product Page">
+                    <div class="portfolio-item-content">
+                        <h4>Project Beta: E-commerce Product Page</h4>
+                        <p>UX Research, **Frontend** structure. Focused on improving visual conversion rates.</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://via.placeholder.com/400x300/40E0D0/FFFFFF?text=Project+Gamma" alt="Portfolio Builder Template">
+                    <div class="portfolio-item-content">
+                        <h4>Project Gamma: Portfolio Builder Template</h4>
+                        <p>**Client-Side** (HTML/CSS/JS). Tool for rapidly generating static portfolio sites.</p>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <a href="#" class="btn primary-btn view-all-btn">View All Projects</a>
+            </div>
+        </section>
+
+       
+        <section id="process" class="process">
+            <h2 class="section-title">MY WORK PROCESS</h2>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="https://via.placeholder.com/1000x200/4682B4/FFFFFF?text=PROCESS+MAPPING" alt="Work Process Illustration">
+            </div>
+            <div class="about-grid">
+                <div class="about-item">
+                    <h4>1. Discussion & Planning</h4>
+                    <p>Define needs, audience, and comprehensive project scope.</p>
+                </div>
+                <div class="about-item">
+                    <h4>2. Design & Prototyping</h4>
+                    <p>Create visual mockups, wireframes, and interactive prototypes for feedback.</p>
+                </div>
+                <div class="about-item">
+                    <h4>3. Development & Testing</h4>
+                    <p>Build with clean, semantic **Frontend** code and rigorous cross-device testing.</p>
+                </div>
+                <div class="about-item">
+                    <h4>4. Deployment & Support</h4>
+                    <p>Seamless launch (static hosting) followed by ongoing maintenance and design updates.</p>
+                </div>
+            </div>
+        </section>
+
+      
+        <section id="contact" class="contact">
+            <h2 class="section-title">GET IN TOUCH</h2>
+            <p class="section-subtitle">Let's build something extraordinary.</p>
+            <form class="contact-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" rows="4" required></textarea>
+                <button type="submit" class="btn primary-btn">Send Message</button>
+            </form>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/ankit-pandey-5a28b9379/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/ankit25bcs10610" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://codeforces.com/profile/ankitpandey_84" target="_blank" title="Codeforces"><i class="fas fa-link"></i></a>
+                <a href="https://leetcode.com/u/ankitpanndey84/" target="_blank" title="LeetCode"><i class="fas fa-link"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </section>
+    </main>
+
+   
+    <footer class="footer">
+        <p>&copy; 2023 Ankit Pandey. All rights reserved. | <a href="https://github.com/ankit25bcs10610" target="_blank">GitHub</a></p>
+    </footer>
+
+</body>
+</html>
